@@ -44,5 +44,5 @@ a self-bot or testing without a group.
 - [Action Bar](Action-Bar) — one-click bot commands.
 - [Managing Bots](Managing-Bots) — building and running your group.
 - [Bot Behavior](Bot-Behavior) — roles, rotations, movement, loot.
-- [Gear & Bags](Gear-And-Bags) — equipment, inventory, trading, quests.
+- [Gear & Bags](Gear-And-Bags) — equipment, inventory, vendors, trading, quests.
 - [Settings](Settings) — appearance and toggles.

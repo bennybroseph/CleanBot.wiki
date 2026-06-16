@@ -21,7 +21,7 @@ New here? Start with **[Getting Started](Getting-Started)**.
 - **[Action Bar](Action-Bar)** — one-click bot commands you can keep on screen.
 - **[Managing Bots](Managing-Bots)** — invite, summon, spawn, and save bot presets.
 - **[Bot Behavior](Bot-Behavior)** — roles, rotations, movement, and loot.
-- **[Gear & Bags](Gear-And-Bags)** — equipment, inventory, trading, banking, and quests.
+- **[Gear & Bags](Gear-And-Bags)** — equipment, inventory, vendors, trading, banking, and quests.
 - **[Settings](Settings)** — appearance, behavior toggles, and the action bar.
 
 ## Reference
