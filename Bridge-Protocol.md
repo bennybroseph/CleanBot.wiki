@@ -105,7 +105,7 @@ them. `<token>` fields are request-correlation echoes and are skipped on parse.
 | Packet | Layout | Handling |
 |---|---|---|
 | `HELLO_ACK~…` | — | Drives the real state machine (see below) |
-| `ROSTER~<name>,…` | name up to first comma | Seeds a minimal bot entry if unknown |
+| `ROSTER~<rec>;<rec>;…` | one record per bot: `<name>,<classId>,<level>,<mapId>,<alive>,<hp%>,<mana%>` (`classId` = numeric `Player::getClass()`) | Seeds a minimal entry (name + class) for each unknown bot |
 | `DETAIL~<name>~?~?~<class>~…` | name + class | Establishes identity/class; preserves strategy data already parsed from `STATE~` |
 | `STATE~<name>~<combat>~<nonCombat>` | comma-separated strategy lists | Stored via `CB_StoreCombat` / `CB_StoreNonCombat`; creates a minimal entry if `STATE~` beats `ROSTER~` |
 | `INV_BEGIN~<name>~…` | — | Resets `entry.inventory = { items = {} }` |
@@ -113,7 +113,7 @@ them. `<token>` fields are request-correlation echoes and are skipped on parse.
 | `INV_ITEM~<name>~<token>~<encodedItem>` | one item per packet | Decoded by `NS.CB_ParseItemLine` |
 | `INV_END~<name>` | — | Clears the in-flight flag; renders if the inventory frame is open |
 | `QUESTS_BEGIN~<name>~<token>~<mode>` | — | Resets `entry.quests` |
-| `QUESTS_ITEM~<name>~<token>~<mode>~<status>~<questID>~<questName>` | status `C`/`I`; name URL-encoded | Appended as `{ id, status }` |
+| `QUESTS_ITEM~<name>~<token>~<mode>~<status>~<questID>~<questName>` | status `C`/`I`; name URL-encoded — but the current bridge fills it with the questID again (`SendQuestPacketsForBot`) | Appended as `{ id, status, name }`; `name` kept only when the field differs from the id (a real title), since quest Abandon must drop by title |
 | `QUESTS_END~<name>~<token>~<mode>` | — | Renders if the quest frame is open |
 
 ---
